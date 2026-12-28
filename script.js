@@ -35,20 +35,18 @@
   }
 
   document.getElementById("startDate").value = todayDateStr();
-
-  async function loadPills() {
+  function loadPills() {
     try {
-      const res = await window.storage.get(STORAGE_KEY, false);
-      pills = res && res.value ? JSON.parse(res.value) : [];
+      pills = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     } catch (e) {
       pills = [];
     }
     render();
   }
 
-  async function savePills() {
+  function savePills() {
     try {
-      await window.storage.set(STORAGE_KEY, JSON.stringify(pills), false);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(pills));
     } catch (e) {
       console.error("No se pudo guardar", e);
     }
@@ -480,30 +478,21 @@
   });
 
   function checkTimes() {
-    const now = new Date();
-    const currentHM = pad(now.getHours()) + ":" + pad(now.getMinutes());
-    if (currentHM === lastCheckedMinute) return;
-    lastCheckedMinute = currentHM;
-
-    const nowStr =
-      now.getFullYear() +
-      "-" +
-      pad(now.getMonth() + 1) +
-      "-" +
-      pad(now.getDate()) +
-      "T" +
-      currentHM;
-
+    const ahora = new Date();
+    const limite = 10 * 60 * 1000; // 10 minutos
     let changed = false;
+
     pills.forEach(function (pill) {
       pill.doses.forEach(function (dose, idx) {
-        if (!dose.fired && !dose.taken && dose.time === nowStr) {
+        const atraso = ahora - new Date(dose.time);
+        if (!dose.fired && !dose.taken && atraso >= 0 && atraso <= limite) {
           dose.fired = true;
           changed = true;
           triggerAlarm(pill, idx);
         }
       });
     });
+
     if (changed) {
       savePills();
       render();
