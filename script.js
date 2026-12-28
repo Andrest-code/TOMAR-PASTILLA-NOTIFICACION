@@ -375,19 +375,49 @@
     await savePills();
     render();
   });
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+
+  async function mostrarAviso(titulo, cuerpo) {
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      await reg.showNotification(titulo, {
+        body: cuerpo,
+        vibrate: [300, 100, 300],
+      });
+    } catch (e) {
+      console.error(e);
+    }
+  }
 
   function updatePermissionBar() {
-    if (!("Notification" in window)) {
-      permissionBar.style.display = "none";
-      return;
+    const texto = permissionBar.querySelector("span");
+    permissionBar.style.display = "flex";
+    const estado =
+      "Notification" in window ? Notification.permission : "denied";
+    if (estado === "granted") {
+      texto.textContent = "✅ Notificaciones activadas";
+      permissionBtn.textContent = "Probar";
+    } else if (estado === "denied") {
+      texto.textContent = "🚫 No disponibles: revisa los permisos";
+      permissionBtn.textContent = "Bloqueadas";
+      permissionBtn.disabled = true;
+    } else {
+      texto.textContent = "Activa las notificaciones";
+      permissionBtn.textContent = "Activar";
     }
-    permissionBar.style.display =
-      Notification.permission === "default" ? "flex" : "none";
   }
+
   permissionBtn.addEventListener("click", async () => {
-    if ("Notification" in window) {
+    ensureAudioCtx();
+    if (Notification.permission === "default") {
       await Notification.requestPermission();
-      updatePermissionBar();
+    }
+    updatePermissionBar();
+    if (Notification.permission === "granted") {
+      beep();
+      mostrarAviso("Prueba", "Las notificaciones funcionan");
     }
   });
 
@@ -434,28 +464,8 @@
     }
   }
 
-  function triggerAlarm(pill, doseIndex) {
-    currentRinging = { pillId: pill.id, doseIndex: doseIndex };
-    startAlarmLoop();
-
-    ringName.textContent = "💊 " + pill.name;
-    ringDetail.textContent = pill.note
-      ? "Es hora de tomarlo — " + pill.note
-      : "Es hora de tomarlo";
-    ringBanner.style.display = "flex";
-
-    if ("Notification" in window && Notification.permission === "granted") {
-      try {
-        const n = new Notification("💊 Hora de tu pastilla", {
-          body: pill.name + (pill.note ? " — " + pill.note : ""),
-          tag: "pill-" + pill.id + "-" + doseIndex,
-          requireInteraction: true,
-        });
-        n.onclick = function () {
-          window.focus();
-        };
-      } catch (e) {}
-    }
+  if ("Notification" in window && Notification.permission === "granted") {
+    mostrarAviso("💊 Hora de tu pastilla", pill.name);
   }
 
   function stopCurrentAlarm() {
