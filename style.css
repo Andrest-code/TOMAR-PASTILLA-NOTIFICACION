@@ -1,14 +1,14 @@
 :root {
-  --bottle-green: #1f3a34;
   --bottle-green-light: #2c4f47;
-  --label-cream: #f1ecde;
-  --amber: #c97a3d;
-  --amber-dark: #a85f27;
   --ink: #2a2620;
-  --paper-line: #d8ceb6;
   --alert-coral: #c0503c;
   --ok-sage: #6e8b6a;
   --muted: #7a6f58;
+  --bottle-green: #0f172a;
+  --label-cream: #f8fafc;
+  --amber: #2563eb;
+  --amber-dark: #1d4ed8;
+  --paper-line: #cbd5e1;
 }
 
 * {
