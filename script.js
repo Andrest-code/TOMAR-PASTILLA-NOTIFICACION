@@ -55,11 +55,11 @@
   function bottleSVG() {
     return (
       '<svg class="bottle-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="14" y="4" width="20" height="8" rx="2" fill="#A85F27"/>' +
-      '<path d="M12 12 h24 a2 2 0 0 1 2 2 v26 a4 4 0 0 1 -4 4 H14 a4 4 0 0 1 -4 -4 V14 a2 2 0 0 1 2 -2 Z" fill="#C97A3D"/>' +
+      '<rect x="14" y="4" width="20" height="8" rx="2" fill="#1D4ED8"/>' +
+      '<path d="M12 12 h24 a2 2 0 0 1 2 2 v26 a4 4 0 0 1 -4 4 H14 a4 4 0 0 1 -4 -4 V14 a2 2 0 0 1 2 -2 Z" fill="#2563EB"/>' +
       '<rect x="10" y="24" width="28" height="12" fill="#F1ECDE" opacity="0.92"/>' +
-      '<line x1="10" y1="24" x2="38" y2="24" stroke="#A85F27" stroke-width="1"/>' +
-      '<line x1="10" y1="36" x2="38" y2="36" stroke="#A85F27" stroke-width="1"/></svg>'
+      '<line x1="10" y1="24" x2="38" y2="24" stroke="#1D4ED8" stroke-width="1"/>' +
+      '<line x1="10" y1="36" x2="38" y2="36" stroke="#1D4ED8" stroke-width="1"/></svg>'
     );
   }
 
