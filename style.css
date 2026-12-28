@@ -1,0 +1,425 @@
+:root {
+  --bottle-green: #1f3a34;
+  --bottle-green-light: #2c4f47;
+  --label-cream: #f1ecde;
+  --amber: #c97a3d;
+  --amber-dark: #a85f27;
+  --ink: #2a2620;
+  --paper-line: #d8ceb6;
+  --alert-coral: #c0503c;
+  --ok-sage: #6e8b6a;
+  --muted: #7a6f58;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bottle-green);
+  background-image:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 255, 255, 0.04),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 90%,
+      rgba(255, 255, 255, 0.03),
+      transparent 45%
+    );
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  color: var(--ink);
+  padding: 32px 16px 80px;
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+header.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.28em;
+  font-size: 11px;
+  color: #b7c9c1;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+h1 {
+  font-size: 2.1rem;
+  color: var(--label-cream);
+  margin: 0 0 6px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sub {
+  color: #aabdb4;
+  font-size: 0.92rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.permission-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(201, 122, 61, 0.16);
+  border: 1px solid rgba(201, 122, 61, 0.5);
+  color: var(--label-cream);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+  margin-bottom: 22px;
+}
+.permission-bar button {
+  flex-shrink: 0;
+  background: var(--amber);
+  border: none;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ring-banner {
+  display: none;
+  background: var(--alert-coral);
+  color: #fff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 10px 26px rgba(192, 80, 60, 0.45);
+  animation: pulseBanner 1s ease-in-out infinite;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@keyframes pulseBanner {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+.ring-banner strong {
+  display: block;
+  font-size: 1.02rem;
+  margin-bottom: 2px;
+}
+.ring-banner span {
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+.ring-banner .ring-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.ring-banner button {
+  border: none;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.btn-taken {
+  background: #fff;
+  color: var(--alert-coral);
+}
+
+.slip {
+  background: var(--label-cream);
+  border-radius: 4px;
+  padding: 22px 24px 24px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  position: relative;
+  margin-bottom: 34px;
+}
+.slip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--amber) 0 14px,
+    transparent 14px 20px
+  );
+  border-radius: 4px 4px 0 0;
+}
+.slip-title {
+  font-family: "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 11.5px;
+  color: var(--amber-dark);
+  margin: 6px 0 16px;
+  border-bottom: 1px dashed var(--paper-line);
+  padding-bottom: 10px;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.field {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.field label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.field input,
+.field select {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  padding: 10px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--paper-line);
+  background: #fff;
+  color: var(--ink);
+}
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+.field-hint {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.add-btn {
+  margin-top: 6px;
+  width: 100%;
+  background: var(--amber);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
+}
+.add-btn:hover {
+  background: var(--amber-dark);
+}
+.add-btn:active {
+  transform: scale(0.99);
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--label-cream);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin-bottom: 12px;
+  margin-top: 34px;
+}
+.section-heading h2 {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 1.15rem;
+  margin: 0;
+  color: var(--label-cream);
+}
+.section-heading span {
+  font-size: 0.78rem;
+  color: #9fb2a9;
+}
+
+.empty-state {
+  background: rgba(241, 236, 222, 0.06);
+  border: 1px dashed rgba(241, 236, 222, 0.25);
+  border-radius: 10px;
+  padding: 26px 20px;
+  text-align: center;
+  color: #aabdb4;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+}
+
+.pill-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--label-cream);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+  border-left: 6px solid var(--amber);
+}
+.bottle-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+.pill-info {
+  flex: 1;
+  min-width: 0;
+}
+.pill-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pill-meta {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.pill-next {
+  font-family: "Courier New", monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--amber-dark);
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+.pill-next small {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 500;
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.remove-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #9c8f72;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.remove-btn:hover {
+  color: var(--alert-coral);
+  background: rgba(192, 80, 60, 0.1);
+}
+
+.day-group {
+  margin-bottom: 16px;
+}
+.day-label {
+  font-family: "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  color: #b7c9c1;
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+.day-label.today {
+  color: var(--amber);
+}
+
+.dose-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(241, 236, 222, 0.94);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.dose-row.taken {
+  opacity: 0.55;
+}
+.dose-row.missed {
+  border-left: 4px solid var(--alert-coral);
+}
+.dose-time {
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--amber-dark);
+  width: 52px;
+  flex-shrink: 0;
+}
+.dose-name {
+  flex: 1;
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.dose-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.status-pending {
+  background: #e4ddc7;
+  color: var(--muted);
+}
+.status-taken {
+  background: rgba(110, 139, 106, 0.18);
+  color: var(--ok-sage);
+}
+.status-missed {
+  background: rgba(192, 80, 60, 0.15);
+  color: var(--alert-coral);
+}
+
+footer {
+  text-align: center;
+  margin-top: 36px;
+  color: #7c8f86;
+  font-size: 0.75rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-banner {
+    animation: none;
+  }
+}
